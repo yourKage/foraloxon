@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1a1a1a, #000);
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+.museum-container {
+  padding: 60px;
+  text-align: center;
+  perspective: 1200px;
+}
+
+.title {
+  font-size: 3rem;
+  color: rgb(201, 32, 32);
+  margin-bottom: 40px;
+  letter-spacing: 3px;
+  text-shadow: 0 4px 20px rgba(255,255,255,0.4);
+}
+
+.grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* Floating 3d motion */
+.museum-container:hover .grid {
+  transform: rotateX(3deg) rotateY(-3deg);
+  transition: 1s ease-out;
+}
+
+.exhibit-wall {
+  display: flex;
+  gap: 40px;
+  transform: translateZ(120px);
+}

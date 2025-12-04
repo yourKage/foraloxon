@@ -1,0 +1,81 @@
+
+/* Optional: make sure Cormorant Garamond is preloaded for instant use */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================================================================
+   GLOBAL LAYOUT FIX – THIS IS THE ONE THAT SOLVES THE WELCOME SCREEN
+   ================================================================== */
+html,
+body,
+#root,
+#__next {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;        /* forces full height on every device */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;       /* keeps horizontal scroll away */
+  overflow-y: auto;         /* ← THIS IS THE MAGIC LINE (was hidden before) */
+  background: #000;
+  cursor: none !important;
+}
+
+/* Remove default margins/paddings globally */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Canvas gets the custom cursor too */
+canvas {
+  cursor: none !important;
+}
+
+/* ==================================================================
+   GLOW CURSOR
+   ================================================================== */
+.glow-cursor {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle closest-side, rgba(255,255,255,0.25), transparent 70%);
+  border-radius: 50%;
+  filter: blur(70px);
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 1.2s ease;
+  mix-blend-mode: screen;
+}
+
+/* ==================================================================
+   VIGNETTE OVERLAY
+   ================================================================== */
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,0.7) 100%);
+}
+
+/* ==================================================================
+   WHISPER TEXT STYLE (used for hints, etc.)
+   ================================================================== */
+.whisper {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.7);
+  opacity: 0.9;
+  pointer-events: none;
+  color: white;
+}
