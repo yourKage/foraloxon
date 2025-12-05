@@ -85,15 +85,16 @@ export default function WelcomeScreen({ onEnter }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 2.4, delay: 1, ease: "easeOut" }}
             style={{
-              fontSize: "clamp(3.8rem, 10vw, 10rem)",
+              fontSize: "clamp(2.8rem, 8vw, 7rem)", // smaller now
               fontWeight: 300,
               letterSpacing: "0.25em",
               textShadow: "0 0 80px rgba(255,150,220,0.8), 0 0 160px rgba(255,50,180,0.6)",
               margin: "0 0 3rem 0",
             }}
           >
-            My Groupmate 
+            My Groupmate
           </motion.h2>
+
 
           {/* subtitle */}
           <motion.div
